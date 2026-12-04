@@ -1,162 +1,162 @@
-<testsuites id="" name="" tests="49" failures="0" skipped="0" errors="0" time="28.239054000000003">
-<testsuite name="api/fakestore-auth.spec.ts" timestamp="2026-12-04T15:18:21.834Z" hostname="chromium" tests="2" failures="0" skipped="0" time="2.062" errors="0">
-<testcase name="FakeStore Authentication API Tests › POST - Successful login @master @sanity @api" classname="api/fakestore-auth.spec.ts" time="1.027">
+<testsuites id="" name="" tests="49" failures="0" skipped="0" errors="0" time="34.89881200000001">
+<testsuite name="api/fakestore-auth.spec.ts" timestamp="2026-12-04T17:23:31.519Z" hostname="chromium" tests="2" failures="0" skipped="0" time="2.307" errors="0">
+<testcase name="FakeStore Authentication API Tests › POST - Successful login @master @sanity @api" classname="api/fakestore-auth.spec.ts" time="1.306">
 </testcase>
-<testcase name="FakeStore Authentication API Tests › POST - Invalid login @master @regression @api" classname="api/fakestore-auth.spec.ts" time="1.035">
-</testcase>
-</testsuite>
-<testsuite name="api/fakestore-carts.spec.ts" timestamp="2026-12-04T15:18:21.834Z" hostname="chromium" tests="12" failures="0" skipped="0" time="8.98" errors="0">
-<testcase name="FakeStore Carts API Tests › GET - All Carts @master @sanity @api" classname="api/fakestore-carts.spec.ts" time="0.704">
-</testcase>
-<testcase name="FakeStore Carts API Tests › GET - Cart by ID @master @sanity @api" classname="api/fakestore-carts.spec.ts" time="0.81">
-</testcase>
-<testcase name="FakeStore Carts API Tests › GET - Carts by date range @master @regression @api" classname="api/fakestore-carts.spec.ts" time="0.722">
-</testcase>
-<testcase name="FakeStore Carts API Tests › GET - Carts by user @master @regression @api" classname="api/fakestore-carts.spec.ts" time="0.739">
-</testcase>
-<testcase name="FakeStore Carts API Tests › GET - Carts with limit @master @regression @api" classname="api/fakestore-carts.spec.ts" time="0.7">
-</testcase>
-<testcase name="FakeStore Carts API Tests › GET - Carts sorted ascending @master @regression @api" classname="api/fakestore-carts.spec.ts" time="0.756">
-</testcase>
-<testcase name="FakeStore Carts API Tests › GET - Carts sorted descending @master @regression @api" classname="api/fakestore-carts.spec.ts" time="0.675">
-</testcase>
-<testcase name="FakeStore Carts API Tests › POST - Create Cart @master @regression @api" classname="api/fakestore-carts.spec.ts" time="0.567">
-</testcase>
-<testcase name="FakeStore Carts API Tests › PUT - Update Cart @master @regression @api" classname="api/fakestore-carts.spec.ts" time="0.601">
-</testcase>
-<testcase name="FakeStore Carts API Tests › DELETE - Cart @master @regression @api" classname="api/fakestore-carts.spec.ts" time="0.762">
-</testcase>
-<testcase name="FakeStore Carts API Tests › SCHEMA - Cart response @master @regression @api" classname="api/fakestore-carts.spec.ts" time="0.84">
-</testcase>
-<testcase name="FakeStore Carts API Tests › WORKFLOW - Cart CRUD @master @end-to-end @api" classname="api/fakestore-carts.spec.ts" time="1.104">
+<testcase name="FakeStore Authentication API Tests › POST - Invalid login @master @regression @api" classname="api/fakestore-auth.spec.ts" time="1.001">
 </testcase>
 </testsuite>
-<testsuite name="api/fakestore-products.spec.ts" timestamp="2026-12-04T15:18:21.834Z" hostname="chromium" tests="12" failures="0" skipped="0" time="7.437" errors="0">
-<testcase name="FakeStore Products API Tests › GET - All Products @master @sanity @api" classname="api/fakestore-products.spec.ts" time="0.593">
+<testsuite name="api/fakestore-carts.spec.ts" timestamp="2026-12-04T17:23:31.519Z" hostname="chromium" tests="12" failures="0" skipped="0" time="33.181" errors="0">
+<testcase name="FakeStore Carts API Tests › GET - All Carts @master @sanity @api" classname="api/fakestore-carts.spec.ts" time="0.994">
 </testcase>
-<testcase name="FakeStore Products API Tests › GET - Product by ID @master @sanity @api" classname="api/fakestore-products.spec.ts" time="0.525">
+<testcase name="FakeStore Carts API Tests › GET - Cart by ID @master @sanity @api" classname="api/fakestore-carts.spec.ts" time="0.749">
 </testcase>
-<testcase name="FakeStore Products API Tests › GET - Products with limit @master @regression @api" classname="api/fakestore-products.spec.ts" time="0.538">
+<testcase name="FakeStore Carts API Tests › GET - Carts by date range @master @regression @api" classname="api/fakestore-carts.spec.ts" time="1.159">
 </testcase>
-<testcase name="FakeStore Products API Tests › GET - Products sorted ascending @master @regression @api" classname="api/fakestore-products.spec.ts" time="0.663">
+<testcase name="FakeStore Carts API Tests › GET - Carts by user @master @regression @api" classname="api/fakestore-carts.spec.ts" time="0.637">
 </testcase>
-<testcase name="FakeStore Products API Tests › GET - Products sorted descending @master @regression @api" classname="api/fakestore-products.spec.ts" time="0.559">
+<testcase name="FakeStore Carts API Tests › GET - Carts with limit @master @regression @api" classname="api/fakestore-carts.spec.ts" time="13.512">
 </testcase>
-<testcase name="FakeStore Products API Tests › GET - All product categories @master @sanity @api" classname="api/fakestore-products.spec.ts" time="0.569">
+<testcase name="FakeStore Carts API Tests › GET - Carts sorted ascending @master @regression @api" classname="api/fakestore-carts.spec.ts" time="3.576">
 </testcase>
-<testcase name="FakeStore Products API Tests › GET - Products by category @master @regression @api" classname="api/fakestore-products.spec.ts" time="0.582">
+<testcase name="FakeStore Carts API Tests › GET - Carts sorted descending @master @regression @api" classname="api/fakestore-carts.spec.ts" time="2.564">
 </testcase>
-<testcase name="FakeStore Products API Tests › POST - Create Product @master @regression @api" classname="api/fakestore-products.spec.ts" time="0.625">
+<testcase name="FakeStore Carts API Tests › POST - Create Cart @master @regression @api" classname="api/fakestore-carts.spec.ts" time="0.619">
 </testcase>
-<testcase name="FakeStore Products API Tests › PUT - Update Product @master @regression @api" classname="api/fakestore-products.spec.ts" time="0.636">
+<testcase name="FakeStore Carts API Tests › PUT - Update Cart @master @regression @api" classname="api/fakestore-carts.spec.ts" time="2.855">
 </testcase>
-<testcase name="FakeStore Products API Tests › DELETE - Product @master @regression @api" classname="api/fakestore-products.spec.ts" time="0.653">
+<testcase name="FakeStore Carts API Tests › DELETE - Cart @master @regression @api" classname="api/fakestore-carts.spec.ts" time="4.516">
 </testcase>
-<testcase name="FakeStore Products API Tests › SCHEMA - Product response @master @regression @api" classname="api/fakestore-products.spec.ts" time="0.571">
+<testcase name="FakeStore Carts API Tests › SCHEMA - Cart response @master @regression @api" classname="api/fakestore-carts.spec.ts" time="0.759">
 </testcase>
-<testcase name="FakeStore Products API Tests › WORKFLOW - Product CRUD @master @end-to-end @api" classname="api/fakestore-products.spec.ts" time="0.923">
-</testcase>
-</testsuite>
-<testsuite name="api/fakestore-users.spec.ts" timestamp="2026-12-04T15:18:21.834Z" hostname="chromium" tests="10" failures="0" skipped="0" time="7.741" errors="0">
-<testcase name="FakeStore Users API Tests › GET - All Users @master @sanity @api" classname="api/fakestore-users.spec.ts" time="0.731">
-</testcase>
-<testcase name="FakeStore Users API Tests › GET - User by ID @master @sanity @api" classname="api/fakestore-users.spec.ts" time="0.66">
-</testcase>
-<testcase name="FakeStore Users API Tests › GET - Users with limit @master @regression @api" classname="api/fakestore-users.spec.ts" time="0.646">
-</testcase>
-<testcase name="FakeStore Users API Tests › GET - Users sorted ascending @master @regression @api" classname="api/fakestore-users.spec.ts" time="0.846">
-</testcase>
-<testcase name="FakeStore Users API Tests › GET - Users sorted descending @master @regression @api" classname="api/fakestore-users.spec.ts" time="0.685">
-</testcase>
-<testcase name="FakeStore Users API Tests › POST - Create User @master @regression @api" classname="api/fakestore-users.spec.ts" time="0.748">
-</testcase>
-<testcase name="FakeStore Users API Tests › PUT - Update User @master @regression @api" classname="api/fakestore-users.spec.ts" time="0.625">
-</testcase>
-<testcase name="FakeStore Users API Tests › DELETE - User @master @regression @api" classname="api/fakestore-users.spec.ts" time="0.74">
-</testcase>
-<testcase name="FakeStore Users API Tests › SCHEMA - User response @master @regression @api" classname="api/fakestore-users.spec.ts" time="0.752">
-</testcase>
-<testcase name="FakeStore Users API Tests › WORKFLOW - User CRUD @master @end-to-end @api" classname="api/fakestore-users.spec.ts" time="1.308">
+<testcase name="FakeStore Carts API Tests › WORKFLOW - Cart CRUD @master @end-to-end @api" classname="api/fakestore-carts.spec.ts" time="1.241">
 </testcase>
 </testsuite>
-<testsuite name="db/customer-registration-e2e.spec.ts" timestamp="2026-12-04T15:18:21.834Z" hostname="chromium" tests="1" failures="0" skipped="0" time="13.326" errors="0">
-<testcase name="OpenCart Customer Registration E2E › Register customer and verify in Admin and MySQL @master @end-to-end @web @db" classname="db/customer-registration-e2e.spec.ts" time="13.326">
+<testsuite name="api/fakestore-products.spec.ts" timestamp="2026-12-04T17:23:31.519Z" hostname="chromium" tests="12" failures="0" skipped="0" time="15.691" errors="0">
+<testcase name="FakeStore Products API Tests › GET - All Products @master @sanity @api" classname="api/fakestore-products.spec.ts" time="0.564">
+</testcase>
+<testcase name="FakeStore Products API Tests › GET - Product by ID @master @sanity @api" classname="api/fakestore-products.spec.ts" time="0.66">
+</testcase>
+<testcase name="FakeStore Products API Tests › GET - Products with limit @master @regression @api" classname="api/fakestore-products.spec.ts" time="0.643">
+</testcase>
+<testcase name="FakeStore Products API Tests › GET - Products sorted ascending @master @regression @api" classname="api/fakestore-products.spec.ts" time="8.524">
+</testcase>
+<testcase name="FakeStore Products API Tests › GET - Products sorted descending @master @regression @api" classname="api/fakestore-products.spec.ts" time="0.921">
+</testcase>
+<testcase name="FakeStore Products API Tests › GET - All product categories @master @sanity @api" classname="api/fakestore-products.spec.ts" time="0.57">
+</testcase>
+<testcase name="FakeStore Products API Tests › GET - Products by category @master @regression @api" classname="api/fakestore-products.spec.ts" time="0.544">
+</testcase>
+<testcase name="FakeStore Products API Tests › POST - Create Product @master @regression @api" classname="api/fakestore-products.spec.ts" time="0.546">
+</testcase>
+<testcase name="FakeStore Products API Tests › PUT - Update Product @master @regression @api" classname="api/fakestore-products.spec.ts" time="0.631">
+</testcase>
+<testcase name="FakeStore Products API Tests › DELETE - Product @master @regression @api" classname="api/fakestore-products.spec.ts" time="0.52">
+</testcase>
+<testcase name="FakeStore Products API Tests › SCHEMA - Product response @master @regression @api" classname="api/fakestore-products.spec.ts" time="0.559">
+</testcase>
+<testcase name="FakeStore Products API Tests › WORKFLOW - Product CRUD @master @end-to-end @api" classname="api/fakestore-products.spec.ts" time="1.009">
+</testcase>
+</testsuite>
+<testsuite name="api/fakestore-users.spec.ts" timestamp="2026-12-04T17:23:31.519Z" hostname="chromium" tests="10" failures="0" skipped="0" time="20.086" errors="0">
+<testcase name="FakeStore Users API Tests › GET - All Users @master @sanity @api" classname="api/fakestore-users.spec.ts" time="0.625">
+</testcase>
+<testcase name="FakeStore Users API Tests › GET - User by ID @master @sanity @api" classname="api/fakestore-users.spec.ts" time="9.782">
+</testcase>
+<testcase name="FakeStore Users API Tests › GET - Users with limit @master @regression @api" classname="api/fakestore-users.spec.ts" time="0.737">
+</testcase>
+<testcase name="FakeStore Users API Tests › GET - Users sorted ascending @master @regression @api" classname="api/fakestore-users.spec.ts" time="3.71">
+</testcase>
+<testcase name="FakeStore Users API Tests › GET - Users sorted descending @master @regression @api" classname="api/fakestore-users.spec.ts" time="1.04">
+</testcase>
+<testcase name="FakeStore Users API Tests › POST - Create User @master @regression @api" classname="api/fakestore-users.spec.ts" time="0.689">
+</testcase>
+<testcase name="FakeStore Users API Tests › PUT - Update User @master @regression @api" classname="api/fakestore-users.spec.ts" time="0.547">
+</testcase>
+<testcase name="FakeStore Users API Tests › DELETE - User @master @regression @api" classname="api/fakestore-users.spec.ts" time="0.953">
+</testcase>
+<testcase name="FakeStore Users API Tests › SCHEMA - User response @master @regression @api" classname="api/fakestore-users.spec.ts" time="0.758">
+</testcase>
+<testcase name="FakeStore Users API Tests › WORKFLOW - User CRUD @master @end-to-end @api" classname="api/fakestore-users.spec.ts" time="1.245">
+</testcase>
+</testsuite>
+<testsuite name="db/customer-registration-e2e.spec.ts" timestamp="2026-12-04T17:23:31.519Z" hostname="chromium" tests="1" failures="0" skipped="0" time="11.694" errors="0">
+<testcase name="OpenCart Customer Registration E2E › Register customer and verify in Admin and MySQL @master @end-to-end @web @db" classname="db/customer-registration-e2e.spec.ts" time="11.694">
 <system-out>
 <![CDATA[✅ Customer registration, Admin, and MySQL verification completed!
 ]]>
 </system-out>
 </testcase>
 </testsuite>
-<testsuite name="web/opencart-login-datadriven.spec.ts" timestamp="2026-12-04T15:18:21.834Z" hostname="chromium" tests="5" failures="0" skipped="0" time="40.922" errors="0">
-<testcase name="Valid login - pavanol@xyz.com - row 1 @master @datadriven @regression @web" classname="web/opencart-login-datadriven.spec.ts" time="8.283">
+<testsuite name="web/opencart-login-datadriven.spec.ts" timestamp="2026-12-04T17:23:31.519Z" hostname="chromium" tests="5" failures="0" skipped="0" time="28.82" errors="0">
+<testcase name="Valid login - pavanol@xyz.com - row 1 @master @datadriven @regression @web" classname="web/opencart-login-datadriven.spec.ts" time="5.942">
 <system-out>
 <![CDATA[✅ Data-driven login case completed: Valid login
 ]]>
 </system-out>
 </testcase>
-<testcase name="Invalid login - abcxyz@xyz.com - row 2 @master @datadriven @regression @web" classname="web/opencart-login-datadriven.spec.ts" time="8.958">
+<testcase name="Invalid login - abcxyz@xyz.com - row 2 @master @datadriven @regression @web" classname="web/opencart-login-datadriven.spec.ts" time="6.533">
 <system-out>
 <![CDATA[✅ Data-driven login case completed: Invalid login
 ]]>
 </system-out>
 </testcase>
-<testcase name="Invalid login - blank - row 3 @master @datadriven @regression @web" classname="web/opencart-login-datadriven.spec.ts" time="9.011">
+<testcase name="Invalid login - blank - row 3 @master @datadriven @regression @web" classname="web/opencart-login-datadriven.spec.ts" time="8.043">
 <system-out>
 <![CDATA[✅ Data-driven login case completed: Invalid login
 ]]>
 </system-out>
 </testcase>
-<testcase name="Invalid login - abcxyz@xyz.com - row 4 @master @datadriven @regression @web" classname="web/opencart-login-datadriven.spec.ts" time="10.556">
+<testcase name="Invalid login - abcxyz@xyz.com - row 4 @master @datadriven @regression @web" classname="web/opencart-login-datadriven.spec.ts" time="4.583">
 <system-out>
 <![CDATA[✅ Data-driven login case completed: Invalid login
 ]]>
 </system-out>
 </testcase>
-<testcase name="Invalid login - blank - row 5 @master @datadriven @regression @web" classname="web/opencart-login-datadriven.spec.ts" time="4.114">
+<testcase name="Invalid login - blank - row 5 @master @datadriven @regression @web" classname="web/opencart-login-datadriven.spec.ts" time="3.719">
 <system-out>
 <![CDATA[✅ Data-driven login case completed: Invalid login
 ]]>
 </system-out>
 </testcase>
 </testsuite>
-<testsuite name="web/opencart-web.spec.ts" timestamp="2026-12-04T15:18:21.834Z" hostname="chromium" tests="7" failures="0" skipped="0" time="34.202" errors="0">
-<testcase name="User registration flow @master @sanity @regression @web" classname="web/opencart-web.spec.ts" time="4.681">
+<testsuite name="web/opencart-web.spec.ts" timestamp="2026-12-04T17:23:31.519Z" hostname="chromium" tests="7" failures="0" skipped="0" time="35.008" errors="0">
+<testcase name="User registration flow @master @sanity @regression @web" classname="web/opencart-web.spec.ts" time="5.329">
 <system-out>
 <![CDATA[✅ Registration flow completed successfully!
 ]]>
 </system-out>
 </testcase>
-<testcase name="Valid login flow @master @sanity @regression @web" classname="web/opencart-web.spec.ts" time="6.174">
+<testcase name="Valid login flow @master @sanity @regression @web" classname="web/opencart-web.spec.ts" time="5.773">
 <system-out>
 <![CDATA[✅ Valid login flow completed successfully!
 ]]>
 </system-out>
 </testcase>
-<testcase name="Invalid login flow @master @sanity @regression @web" classname="web/opencart-web.spec.ts" time="4.198">
+<testcase name="Invalid login flow @master @sanity @regression @web" classname="web/opencart-web.spec.ts" time="4.781">
 <system-out>
 <![CDATA[✅ Invalid login flow completed successfully!
 ]]>
 </system-out>
 </testcase>
-<testcase name="Logout flow @master @sanity @regression @web" classname="web/opencart-web.spec.ts" time="5.612">
+<testcase name="Logout flow @master @sanity @regression @web" classname="web/opencart-web.spec.ts" time="6.62">
 <system-out>
 <![CDATA[✅ Logout flow completed successfully!
 ]]>
 </system-out>
 </testcase>
-<testcase name="Product search flow @master @sanity @regression @web" classname="web/opencart-web.spec.ts" time="3.982">
+<testcase name="Product search flow @master @sanity @regression @web" classname="web/opencart-web.spec.ts" time="4.034">
 <system-out>
 <![CDATA[✅ Product search flow completed successfully!
 ]]>
 </system-out>
 </testcase>
-<testcase name="Add product to cart @master @sanity @regression @web" classname="web/opencart-web.spec.ts" time="4.371">
+<testcase name="Add product to cart @master @sanity @regression @web" classname="web/opencart-web.spec.ts" time="3.74">
 <system-out>
 <![CDATA[✅ Add-to-cart flow completed successfully!
 ]]>
 </system-out>
 </testcase>
-<testcase name="End-to-end shopping journey @master @end-to-end @regression @web" classname="web/opencart-web.spec.ts" time="5.184">
+<testcase name="End-to-end shopping journey @master @end-to-end @regression @web" classname="web/opencart-web.spec.ts" time="4.731">
 <system-out>
 <![CDATA[✅ End-to-end shopping journey completed successfully!
 ]]>

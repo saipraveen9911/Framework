@@ -67,6 +67,8 @@ jobs:
           TEST_SUITE: ${{ github.event.inputs.test_suite || 'test:e2e' }}
           BROWSER: ${{ github.event.inputs.browser || 'chromium' }}
           MODE: ${{ github.event.inputs.mode || 'headless' }}
+          ADMIN_USERNAME: ${{ secrets.ADMIN_USERNAME }}
+          ADMIN_PASSWORD: ${{ secrets.ADMIN_PASSWORD }}
         run: |
           tag="${TEST_SUITE#test:}"
           mode_flag=()

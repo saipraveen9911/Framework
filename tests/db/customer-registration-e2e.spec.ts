@@ -26,6 +26,12 @@ test.describe("OpenCart Customer Registration E2E", () => {
     accountPage,
     adminCustomerPage,
   }) => {
+    if (!ADMIN_USERNAME?.trim() || !ADMIN_PASSWORD?.trim()) {
+      throw new Error(
+        "Admin credentials are required. Set ADMIN_USERNAME and ADMIN_PASSWORD in GitHub Actions secrets or in your local .env file.",
+      );
+    }
+
     const firstName = RandomDataUtil.getFirstName();
     const lastName = RandomDataUtil.getLastName();
     const email = RandomDataUtil.getEmail().replace("@", `.${Date.now()}@`);
@@ -45,8 +51,8 @@ test.describe("OpenCart Customer Registration E2E", () => {
       await test.step("2) Find and verify the customer in Admin", async () => {
         await adminCustomerPage.login(
           ADMIN_URL,
-          ADMIN_USERNAME ?? "",
-          ADMIN_PASSWORD ?? "",
+          ADMIN_USERNAME.trim(),
+          ADMIN_PASSWORD.trim(),
         );
         await adminCustomerPage.searchCustomer(email);
 
