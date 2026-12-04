@@ -40,7 +40,7 @@ on:
 jobs:
   test:
     timeout-minutes: 60
-    runs-on: macos-latest
+    runs-on: [self-hosted, macOS, X64]
 
     steps:
       - name: 📥 Checkout Repository
@@ -57,9 +57,23 @@ jobs:
       - name: 🎭 Install Playwright Browsers
         run: npx playwright install
 
-      - name: ⚙️ Create .env File
-        run: cp .env.example .env
-
+      - name: Create .env File
+        run: |
+          cp .env.example .env
+          cat >> .env <<EOF
+          WEB_APP_URL=http://localhost/opencart/upload/
+          DB_HOST=127.0.0.1
+          DB_PORT=3306
+          DB_USER=root
+          DB_PASSWORD=
+          DB_NAME=openshop
+          EOF
+      - name: Verify OpenCart and MySQL
+        run: |
+          curl --fail --retry 10 --retry-delay 3 \
+            http://localhost/opencart/upload/
+          mysqladmin ping -h 127.0.0.1 -P 3306 -u root
+          
       - name: 🧪 Run Playwright Tests
         shell: bash
         env:
