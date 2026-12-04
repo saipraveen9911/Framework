@@ -72,7 +72,18 @@ jobs:
         run: |
           curl --fail --retry 10 --retry-delay 3 \
             http://localhost/opencart/upload/
-          mysqladmin ping -h 127.0.0.1 -P 3306 -u root
+
+          for attempt in {1..30}; do
+            if nc -z 127.0.0.1 3306; then
+              echo "MySQL is reachable on 127.0.0.1:3306"
+              exit 0
+            fi
+            echo "Waiting for MySQL (attempt ${attempt}/30)..."
+            sleep 2
+          done
+
+          echo "MySQL is not reachable on 127.0.0.1:3306"
+          exit 1
 
       - name: 🧪 Run Playwright Tests
         shell: bash
