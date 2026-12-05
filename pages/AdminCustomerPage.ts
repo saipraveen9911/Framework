@@ -7,7 +7,7 @@ export class AdminCustomerPage {
   private readonly usernameField: Locator;
   private readonly passwordField: Locator;
   private readonly loginButton: Locator;
-  private readonly securityModal: Locator;
+  private readonly dashboardHeading: Locator;
   private readonly customersMenu: Locator;
   private readonly customersLink: Locator;
   private readonly emailFilter: Locator;
@@ -20,7 +20,7 @@ export class AdminCustomerPage {
     this.usernameField = page.getByRole("textbox", { name: "Username", exact: true });
     this.passwordField = page.getByRole("textbox", { name: "Password", exact: true });
     this.loginButton = page.getByRole("button", { name: /Login/ });
-    this.securityModal = page.locator("#modal-security");
+    this.dashboardHeading = page.getByRole("heading", { name: "Dashboard", exact: true });
     this.customersMenu = page.locator('a[href="#collapse5"]');
     this.customersLink = page.locator('a[href*="route=customer/customer&"]').first();
     this.emailFilter = page.getByPlaceholder("E-Mail", { exact: true });
@@ -39,11 +39,7 @@ export class AdminCustomerPage {
     await this.usernameField.fill(username);
     await this.passwordField.fill(password);
     await this.loginButton.click();
-
-    const closeSecurityNotice = this.securityModal.locator("button.close");
-    await closeSecurityNotice.waitFor({ state: "visible" });
-    await closeSecurityNotice.click();
-    await this.securityModal.waitFor({ state: "hidden" });
+    await this.dashboardHeading.waitFor({ state: "visible" });
   }
 
   /**

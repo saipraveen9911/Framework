@@ -403,6 +403,7 @@ Never modify application behavior to accommodate an incorrect test.
 - **Import the custom fixtures, never `@playwright/test` directly:** `import { test, expect } from '../../fixtures/pageFixtures'`
 - Optional JSDoc-style header comment: `Test Case`, `Tags`, `Steps`.
 
+- Include the test-case ID from the supplied prompt in the test title when one is provided, followed by the scenario name and tags (for example, `test('TC-8 - Authenticated checkout @master @end-to-end @web', ...)`).
 - Test title includes tags: `test('User login test @master @sanity @regression @web', ...)`.
 - Destructure only the page fixtures you need: `async ({ homePage, loginPage, ... })`.
 - Wrap every flow section in `await test.step('N) description', async () => { ... })`.

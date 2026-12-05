@@ -22,7 +22,7 @@ const loginData = DataProvider.readJson(
 for (const [index, row] of loginData.entries()) {
   const testName = row.testName ?? row.TestName ?? "Login";
 
-  test(`${testName} - ${row.email.trim() || "blank"} - row ${index + 1} @master @datadriven @regression @web`, async ({
+  test(`TC-9 - ${testName} - ${row.email.trim() || "blank"} - row ${index + 1} @master @datadriven @regression @web`, async ({
     homePage,
     loginPage,
     accountPage,

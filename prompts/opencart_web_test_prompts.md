@@ -6,7 +6,7 @@ Implement these scenarios following the framework conventions defined in `playwr
 
 ---
 
-# 1. User Registration Flow
+# TC-1. User Registration Flow
 
 Validate successful customer registration in the OpenCart frontend.
 
@@ -33,7 +33,7 @@ The registration completes successfully and the confirmation message is displaye
 
 ---
 
-# 2. Valid Login Flow
+# TC-2. Valid Login Flow
 
 Validate successful customer login.
 
@@ -52,7 +52,7 @@ Valid credentials are accepted and the customer reaches the authenticated My Acc
 
 ---
 
-# 3. Invalid Login Flow
+# TC-3. Invalid Login Flow
 
 Verify login failure with invalid customer credentials.
 
@@ -74,7 +74,7 @@ The invalid login is rejected and the expected warning is displayed.
 
 ---
 
-# 4. Logout Flow
+# TC-4. Logout Flow
 
 Validate customer logout.
 
@@ -94,7 +94,7 @@ The customer is logged out successfully and can no longer access authenticated a
 
 ---
 
-# 5. Product Search Flow
+# TC-5. Product Search Flow
 
 Validate product search.
 
@@ -112,7 +112,7 @@ The search returns the expected product and the product name is displayed correc
 
 ---
 
-# 6. Add Product to Cart
+# TC-6. Add Product to Cart
 
 Validate adding a product to the shopping cart.
 
@@ -133,7 +133,7 @@ The selected product is successfully added to the cart with the expected quantit
 
 ---
 
-# 7. End-to-End Shopping Flow
+# TC-7. End-to-End Shopping Flow
 
 Covers the complete customer shopping journey.
 
@@ -159,7 +159,50 @@ Registration, re-login, product search, cart addition, and cart validation all s
 
 ---
 
-# 8. Login Flow (Data Driven using External File)
+# TC-8. Authenticated Checkout End-to-End Flow
+
+Validate the complete OpenCart customer journey from login through order confirmation.
+
+## Test Data and Safety
+
+- Register a unique test customer for this scenario, then log in with that customer's valid credentials. This isolates the cart and avoids shared-account state. Do not clear or submit products belonging to another account.
+- Use a known, available shippable product from the existing scenarios or configured test data (such as `iPhone`) and a quantity of `1`.
+- Enter clearly synthetic billing and delivery address details in checkout; do not use real personal or payment information.
+- Inspect the running OpenCart checkout and existing Page Objects before implementation. Checkout steps and available shipping/payment methods vary by store configuration; use only options actually shown by the application.
+- Submit the final order only when the application is configured with a safe test, sandbox, or offline payment method. Never use real payment details or trigger a real charge. If the available payment flow could charge a real payment method, stop before final confirmation and report the limitation.
+
+## Test Flow
+
+1. Open the application.
+2. Register a unique test customer, log out, and log in with the new valid credentials.
+3. Verify that login succeeds and the authenticated account area is available, then confirm the isolated cart is empty.
+4. Search for a known, available product and open its details.
+5. Verify the product details, set the requested quantity, and add the product to the cart.
+6. Verify the product-added confirmation.
+7. Open the cart and verify the product name, quantity, unit price, and cart total.
+8. Continue from the cart to checkout.
+9. Enter synthetic billing address details and continue.
+10. Enter synthetic delivery address details when requested, then continue.
+11. Select an available delivery/shipping method and continue.
+12. Select an available payment method. Accept any required terms and conditions when presented.
+13. Review the order summary and verify the product, quantity, addresses, shipping charge, payment method, and final total.
+14. Confirm the order only when the payment safety requirements above are satisfied.
+15. Verify the order confirmation/success page and confirm that it reflects the placed order.
+
+## Validation
+
+- At each checkout step, verify the application advances successfully and displays the expected section or confirmation.
+- Verify that the selected product and quantity remain correct in the final order summary.
+- Derive price and total expectations from the product/cart/order summary; do not assume a fixed price or shipping charge.
+- If checkout cannot proceed because required configuration, an address, shipping, or a safe payment option is unavailable, fail with a clear explanation rather than bypassing validation or assuming success.
+
+## Expected Result
+
+The authenticated customer completes checkout using valid application-configured address, shipping, and safe payment options, and sees a successful order confirmation with the expected order summary.
+
+---
+
+# TC-9. Login Flow (Data Driven using External File)
 
 Validate OpenCart customer login using test data loaded from an external file, with one independent test generated per data row.
 

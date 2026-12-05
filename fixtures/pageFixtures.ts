@@ -7,6 +7,7 @@ import { AccountPage } from "../pages/AccountPage";
 import { SearchResultsPage } from "../pages/SearchResultsPage";
 import { ProductPage } from "../pages/ProductPage";
 import { CartPage } from "../pages/CartPage";
+import { CheckoutPage } from "../pages/CheckoutPage";
 import { AdminCustomerPage } from "../pages/AdminCustomerPage";
 
 dotenv.config();
@@ -21,6 +22,7 @@ type PageFixtures = {
   searchResultsPage: SearchResultsPage;
   productPage: ProductPage;
   cartPage: CartPage;
+  checkoutPage: CheckoutPage;
   adminCustomerPage: AdminCustomerPage;
 };
 
@@ -46,6 +48,9 @@ export const test = base.extend<PageFixtures>({
   },
   cartPage: async ({ page }, use) => {
     await use(new CartPage(page));
+  },
+  checkoutPage: async ({ page }, use) => {
+    await use(new CheckoutPage(page));
   },
   adminCustomerPage: async ({ page }, use) => {
     await use(new AdminCustomerPage(page));

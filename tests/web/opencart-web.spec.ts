@@ -7,7 +7,7 @@ import { test, expect } from "../../fixtures/pageFixtures";
 import { RandomDataUtil } from "../../utils/dataGenerator";
 import { Helper } from "../../utils/helper";
 
-test("User registration flow @master @sanity @regression @web", async ({
+test("TC-1 - User registration flow @master @sanity @regression @web", async ({
   homePage,
   registrationPage,
   accountPage,
@@ -41,7 +41,7 @@ test("User registration flow @master @sanity @regression @web", async ({
   console.log("✅ Registration flow completed successfully!");
 });
 
-test("Valid login flow @master @sanity @regression @web", async ({
+test("TC-2 - Valid login flow @master @sanity @regression @web", async ({
   homePage,
   registrationPage,
   loginPage,
@@ -70,7 +70,7 @@ test("Valid login flow @master @sanity @regression @web", async ({
   console.log("✅ Valid login flow completed successfully!");
 });
 
-test("Invalid login flow @master @sanity @regression @web", async ({
+test("TC-3 - Invalid login flow @master @sanity @regression @web", async ({
   homePage,
   loginPage,
 }) => {
@@ -93,7 +93,7 @@ test("Invalid login flow @master @sanity @regression @web", async ({
   console.log("✅ Invalid login flow completed successfully!");
 });
 
-test("Logout flow @master @sanity @regression @web", async ({
+test("TC-4 - Logout flow @master @sanity @regression @web", async ({
   homePage,
   registrationPage,
   accountPage,
@@ -131,7 +131,7 @@ test("Logout flow @master @sanity @regression @web", async ({
   console.log("✅ Logout flow completed successfully!");
 });
 
-test("Product search flow @master @sanity @regression @web", async ({
+test("TC-5 - Product search flow @master @sanity @regression @web", async ({
   homePage,
   searchResultsPage,
 }) => {
@@ -152,7 +152,7 @@ test("Product search flow @master @sanity @regression @web", async ({
   console.log("✅ Product search flow completed successfully!");
 });
 
-test("Add product to cart @master @sanity @regression @web", async ({
+test("TC-6 - Add product to cart @master @sanity @regression @web", async ({
   homePage,
   searchResultsPage,
   productPage,
@@ -188,7 +188,7 @@ test("Add product to cart @master @sanity @regression @web", async ({
   console.log("✅ Add-to-cart flow completed successfully!");
 });
 
-test("End-to-end shopping journey @master @end-to-end @regression @web", async ({
+test("TC-7 - End-to-end shopping journey @master @end-to-end @regression @web", async ({
   homePage,
   registrationPage,
   loginPage,
@@ -242,4 +242,84 @@ test("End-to-end shopping journey @master @end-to-end @regression @web", async (
   });
 
   console.log("✅ End-to-end shopping journey completed successfully!");
+});
+
+test("TC-8 - Authenticated checkout end-to-end @master @end-to-end @regression @web", async ({
+  homePage,
+  registrationPage,
+  loginPage,
+  accountPage,
+  searchResultsPage,
+  productPage,
+  cartPage,
+  checkoutPage,
+}) => {
+  const firstName = RandomDataUtil.getFirstName();
+  const lastName = RandomDataUtil.getLastName();
+  const email = `checkout.${Date.now()}@example.com`;
+  const password = RandomDataUtil.getPassword(12);
+  const productName = "iPhone";
+  const productQuantity = "1";
+
+  await test.step("1) Create an isolated checkout account", async () => {
+    await homePage.openRegistration();
+    await registrationPage.register(firstName, lastName, email, "1234567890", password);
+    expect(await accountPage.isAccountCreatedConfirmationVisible()).toBeTruthy();
+    await homePage.logout();
+    await accountPage.continueFromLogout();
+  });
+
+  await test.step("2) Log in with the new valid account", async () => {
+    await homePage.openLogin();
+    await loginPage.login(email, password);
+    expect(await accountPage.isMyAccountPageExists()).toBeTruthy();
+  });
+
+  await test.step("3) Confirm the isolated account cart is empty", async () => {
+    await cartPage.openCart();
+    expect(
+      await cartPage.isCartEmpty(),
+      "A newly registered checkout account should have an empty cart.",
+    ).toBeTruthy();
+  });
+
+  await test.step("4) Search for the product and add it to the cart", async () => {
+    await homePage.searchProduct(productName);
+    expect(await searchResultsPage.isProductInResults(productName)).toBeTruthy();
+    await searchResultsPage.openProduct(productName);
+    expect(await productPage.isProductDetailsVisible()).toBeTruthy();
+    await productPage.setQuantity(productQuantity);
+    await productPage.addToCart();
+    expect(await productPage.isProductAddedConfirmationVisible(productName)).toBeTruthy();
+  });
+
+  await test.step("5) Verify the cart and open checkout", async () => {
+    await productPage.openShoppingCart();
+    expect(await cartPage.isProductInCart(productName)).toBeTruthy();
+    expect(await cartPage.getQuantity()).toBe(productQuantity);
+    await cartPage.openCheckout();
+    expect(await checkoutPage.isCheckoutPageVisible()).toBeTruthy();
+  });
+
+  await test.step("6) Add billing and delivery addresses", async () => {
+    await checkoutPage.completeBillingAddress(firstName, lastName);
+    await checkoutPage.completeDeliveryAddress(firstName, lastName);
+  });
+
+  await test.step("7) Select delivery and safe payment methods", async () => {
+    await checkoutPage.selectFlatShippingRate();
+    await checkoutPage.continueDeliveryMethod();
+    await checkoutPage.selectCashOnDelivery();
+    await checkoutPage.acceptTermsAndContinue();
+  });
+
+  await test.step("8) Review and confirm the order", async () => {
+    const orderSummary = await checkoutPage.getOrderSummaryText();
+    expect(orderSummary).toContain(productName);
+    expect(orderSummary).toContain(productQuantity);
+    await checkoutPage.confirmOrder();
+    expect(await checkoutPage.isOrderConfirmationVisible()).toBeTruthy();
+  });
+
+  console.log("✅ TC-8 authenticated checkout completed successfully!");
 });

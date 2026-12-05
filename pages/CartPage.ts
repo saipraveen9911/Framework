@@ -16,6 +16,26 @@ export class CartPage {
   }
 
   /**
+   * Opens the shopping cart from the store navigation.
+   * @returns Promise<void>
+   */
+  async openCart(): Promise<void> {
+    await this.page.locator("#top-links").getByRole("link", { name: /Shopping Cart/i }).click();
+  }
+
+  async openCheckout(): Promise<void> {
+    await this.page.locator("#top-links").getByRole("link", { name: /Checkout/i }).click();
+  }
+
+  /**
+   * Checks whether the cart has no product table.
+   * @returns Promise<boolean>
+   */
+  async isCartEmpty(): Promise<boolean> {
+    return (await this.cartTable.count()) === 0;
+  }
+
+  /**
    * Checks whether a product is present in the cart.
    * @param productName - Product name
    * @returns Promise<boolean>
